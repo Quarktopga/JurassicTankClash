@@ -1,0 +1,249 @@
+<!-- =========================
+FILE 1 : index.html
+========================= -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jurassic Tank Clash</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="selectionScreen">
+
+    <div class="gameTitle">JURASSIC TANK CLASH</div>
+
+    <div class="title">CHOISISSEZ VOTRE CHAR</div>
+
+    <div class="charGallery">
+
+        <div class="charThumb">
+            <img id="thumbChar1" alt="Char 1">
+            <span>Char 1</span>
+        </div>
+
+        <div class="charThumb">
+            <img id="thumbChar2" alt="Char 2">
+            <span>Char 2</span>
+        </div>
+
+        <div class="charThumb">
+            <img id="thumbChar3" alt="Char 3">
+            <span>Char 3</span>
+        </div>
+
+        <div class="charThumb">
+            <img id="thumbChar4" alt="Char 4">
+            <span>Char 4</span>
+        </div>
+
+        <div class="charThumb">
+            <img id="thumbChar5" alt="Char 5">
+            <span>Char 5</span>
+        </div>
+
+    </div>
+
+    <div class="gameModeSelect" style="display:flex; gap:32px; margin-bottom:32px;">
+        <button id="modeClassic" class="premium-select" style="min-width:160px;">Classic</button>
+        <button id="modeFree" class="premium-select" style="min-width:160px;">Free Mode</button>
+        <button id="modeSurvival" class="premium-select" style="min-width:160px;">Survival</button>
+    </div>
+    <div id="modeDescription" style="margin-bottom:18px; font-size:18px; color:#92400e; font-weight:700;"></div>
+    <button id="startGame" style="margin-bottom:24px; font-size:22px; display:block;">LANCER LA PARTIE</button>
+
+    <div class="selectionContainer" id="selectionContainer">
+
+        <div class="playerSelect">
+
+            <h2>JOUEUR GAUCHE</h2>
+
+            <canvas class="tankPreview" id="previewLeft" width="180" height="120"></canvas>
+
+            <select id="tankLeft">
+                <option value="char1.glb">Char 1</option>
+                <option value="char2.glb">Char 2</option>
+                <option value="char3.glb">Char 3</option>
+                <option value="char4.glb">Char 4</option>
+                <option value="char5.glb">Char 5</option>
+            </select>
+
+        </div>
+
+        <div class="playerSelect">
+
+            <h2>JOUEUR DROIT</h2>
+
+            <canvas class="tankPreview" id="previewRight" width="180" height="120"></canvas>
+
+            <select id="tankRight">
+                <option value="char1.glb">Char 1</option>
+                <option value="char2.glb">Char 2</option>
+                <option value="char3.glb">Char 3</option>
+                <option value="char4.glb">Char 4</option>
+                <option value="char5.glb">Char 5</option>
+            </select>
+
+        </div>
+
+    </div>
+    <div class="selectionOptions" id="selectionOptions" style="margin-top:12px; display:flex; gap:18px; align-items:center;">
+
+        <div style="display:flex; flex-direction:column; gap:6px;">
+            <label class="premium-label"><input type="checkbox" id="freeMode" class="premium-checkbox"> Free Mode (pas de fin)</label>
+        </div>
+
+        <div id="advancedOptions" style="display:none; gap:18px; align-items:center;">
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <label for="playersMode" class="premium-label">Mode de jeu</label>
+                <select id="playersMode" class="premium-select">
+                    <option value="2" class="premium-option">2 Joueurs</option>
+                    <option value="solo" class="premium-option">Solo</option>
+                </select>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+                <label class="premium-label"><input type="checkbox" id="infiniteAmmo" class="premium-checkbox"> Obus infinis</label>
+                <label class="premium-label"><input type="checkbox" id="infiniteUltra" class="premium-checkbox"> Bombes ultra infinies</label>
+            </div>
+
+        </div>
+
+    </div>
+
+    <button id="startGame">
+        LANCER LA PARTIE
+    </button>
+
+</div>
+
+<div id="winner">
+
+    <div id="winnerText"></div>
+
+    <button id="restartGame">
+        RECOMMENCER
+    </button>
+
+</div>
+
+<div class="gameBadge">JURASSIC TANK CLASH</div>
+
+<div class="divider"></div>
+
+<div class="hud leftHUD">
+
+    <div class="ammo" id="ammoLeft">
+        MUNITIONS : 50
+    </div>
+
+    <div class="power" id="powerLeft">
+        BOMBES ULTRA : 0
+    </div>
+
+    <div class="dinoKills" id="dinoKillsLeft">
+        DINOS TUÉS : 0
+    </div>
+
+    <div class="helpHint">
+        MENU : Touche X
+    </div>
+
+    <canvas id="radarLeft" width="200" height="200"></canvas>
+
+    <div class="messages" id="messagesLeft"></div>
+
+</div>
+
+<div class="hud rightHUD">
+
+    <div class="ammo" id="ammoRight">
+        MUNITIONS : 50
+    </div>
+
+    <div class="power" id="powerRight">
+        BOMBES ULTRA : 0
+    </div>
+
+    <div class="dinoKills" id="dinoKillsRight">
+        DINOS TUÉS : 0
+    </div>
+
+    <div class="helpHint">
+        MENU : Touche 0
+    </div>
+
+    <canvas id="radarRight" width="200" height="200"></canvas>
+
+    <div class="messages" id="messagesRight"></div>
+
+</div>
+
+<div id="helpMenu">
+
+    <div class="helpPanel">
+
+        <button id="closeHelp" aria-label="Fermer le menu">
+            FERMER
+        </button>
+
+        <h2>JURASSIC TANK CLASH</h2>
+
+        <div class="helpGrid">
+
+            <div class="helpControls helpLeft">
+                <h3>Joueur gauche</h3>
+                <p>Z/W avancer et reculer</p>
+                <p>Q/S tourner</p>
+                <p>A obus court</p>
+                <p>E obus moyen</p>
+                <p>D bombe ultra</p>
+                <p>X afficher ce menu</p>
+            </div>
+
+            <div class="helpControls helpRight">
+                <h3>Joueur droit</h3>
+                <p>Flèches haut/bas avancer et reculer</p>
+                <p>Flèches gauche/droite tourner</p>
+                <p>1 obus court</p>
+                <p>2 obus moyen</p>
+                <p>3 bombe ultra</p>
+                <p>0 afficher ce menu</p>
+            </div>
+
+            <div class="helpRules">
+                <h3>Règles</h3>
+                <p><strong>Toucher l'adversaire fait gagner la partie.</strong></p>
+                <p>Les Power donnent une bombe ultra.</p>
+                <p>Les bottes donnent un boost de vitesse temporaire.</p>
+                <p>Les dinos peuvent être détruits, mais les toucher coûte des obus.</p>
+                <p>Les arbres brûlent après une explosion proche.</p>
+                <p>Le garde bloque les sorties de l'arène.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module" src="game.js"></script>
+
+</body>
+</html>
